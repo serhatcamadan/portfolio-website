@@ -17,6 +17,10 @@ import kalkanCover from '../assets/kalkan/Kalkan güvenlik ikonu.webp'
 import kalkan1 from '../assets/kalkan/kalkan1.webp'
 import kalkan2 from '../assets/kalkan/kalkan2.webp'
 import kalkan3 from '../assets/kalkan/kalkan3.webp'
+import teyit1 from '../assets/teyit/ss-1.webp'
+import teyit2 from '../assets/teyit/ss-2.webp'
+import teyit3 from '../assets/teyit/ss-3.webp'
+import teyit4 from '../assets/teyit/ss-4.webp'
 
 import signaturkPdf from '../assets/Signaturk/SignaTurk Al-Powered Real-Time Bidirectional Translation Between Turkish Sign Language and Turkish.pdf'
 import aiEngineeringCover from '../assets/ai-engineering-cover.svg'
@@ -73,6 +77,15 @@ const projects = [
     github: 'https://github.com/serhatcamadan/kalkan',
     live: 'https://kalkan-serhat.duckdns.org',
     images: [kalkanCover, kalkan1, kalkan2, kalkan3],
+  },
+  {
+    title: 'TEYİT — KAP Evidence Analyst',
+    description: "A Turkish, evidence-grounded question-answering system over KAP disclosures (Turkey's public disclosure platform): every number in an answer is checked by code to appear verbatim in the disclosure it cites, and a number that can't be verified is never shown — the system abstains instead of guessing. A rule-based router resolves company, date and intent; structured questions are answered by SQL over a version-chain-aware view that already applies corrections, while open questions go through hybrid retrieval (Postgres BM25 + pgvector, Reciprocal Rank Fusion) into an evidence-first LLM that must supply a verbatim quote per sentence before a per-sentence gate (unverified quote, number mismatch, advice wording, invalidated source) decides whether it survives. Measured against a blind question set sealed before the system existed (6/9 correct, 0 invented numbers) with a decision rule pre-registered before any result was seen. Defends against 12 planted prompt-injection attacks (0/12 reached an answer) and 10 investment-advice-bypass attempts (10/10 refused), including against a worst-case model that echoes every number it's given. Runs on gpt-5.4-mini for $0.82 per 1,000 questions at 2.3s median latency, deployed via Docker Compose (Postgres 18 + pgvector + FastAPI + Caddy/HTTPS) on the same VPS as its sister project, Kalkan.",
+    tag: 'AI / LLM Engineering',
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'OpenAI API', 'Docker'],
+    github: 'https://github.com/serhatcamadan/teyit',
+    live: 'https://kap-teyit.duckdns.org',
+    images: [teyit1, teyit2, teyit3, teyit4],
   },
   {
     title: 'HERA',
