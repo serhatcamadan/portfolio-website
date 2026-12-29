@@ -6,7 +6,6 @@ import hera3 from '../assets/hera/1000092756.webp'
 import hera4 from '../assets/hera/1000092757.webp'
 import hera5 from '../assets/hera/Ekran Resmi 2026-05-25 13.55.23.webp'
 import hera6 from '../assets/hera/Ekran Resmi 2026-05-25 13.56.56.webp'
-import githubLogo from '../assets/GitHub-Logo.wine.svg'
 import signaturkRef from '../assets/Signaturk/reference.webp'
 import supplyhub1 from '../assets/supplyhub/sup-1.webp'
 import supplyhub2 from '../assets/supplyhub/sup-2.webp'
@@ -29,7 +28,6 @@ import analyst5 from '../assets/data-analyst-agent/analyst-5.webp'
 import analystDemo from '../assets/data-analyst-agent/demo.mp4'
 
 import signaturkPdf from '../assets/Signaturk/SignaTurk Al-Powered Real-Time Bidirectional Translation Between Turkish Sign Language and Turkish.pdf'
-import aiEngineeringCover from '../assets/ai-engineering-cover.svg'
 
 
 const DEV = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons'
@@ -67,15 +65,6 @@ const techIcons = {
 }
 
 const projects = [
-  {
-    title: 'AI Engineer Core Track — LLM Engineering, RAG & Agents',
-    description: "Completed an 8-week AI Engineering program (LLM Engineering, RAG, QLoRA, Agents): built a brochure generator that intelligently scrapes and navigates company websites, a multi-modal airline customer-support agent with a UI and function-calling, an audio-to-meeting-minutes pipeline combining open- and closed-source models, and a Python-to-C++ transpiler boosting runtime up to 60,000x. Built a RAG-based knowledge-worker to answer questions across company documents using vector search. For the capstone, compared frontier models against a QLoRA-fine-tuned open-source model on product-price prediction, then built an autonomous multi-agent system that scans deals in real time and sends bargain alerts. Evaluated 10+ frontier and open-source LLMs to match the right model to each task.",
-    tag: 'AI / LLM Engineering',
-    tech: ['Python', 'OpenAI API', 'Anthropic', 'Hugging Face', 'LangChain', 'ChromaDB', 'Gradio', 'PyTorch'],
-    github: null,
-    live: null,
-    images: [aiEngineeringCover],
-  },
   {
     title: 'Kalkan — Turkish Scam-Message Analyzer',
     description: "A Turkish scam-message analyzer for SMS and WhatsApp text: returns a risk level, the likely scam type, evidence quoted verbatim from the message, and a recommended action — and never says a message is \"safe.\" Evidence can't be hallucinated: a verification gate checks that every quoted span actually appears in the original text before it reaches the user. Risk itself is decided by a deterministic policy layer, not the model — a rule-based system sets the type and baseline risk, and a fine-tuned 0.8B Qwen3.5 model (MLX LoRA, exported to GGUF, served locally through llama.cpp with JSON-schema-constrained output) may only raise risk from low to medium under strict evidence conditions, never lower it. Benchmarked on a 297-message golden set against TF-IDF, zero-shot models, and gpt-5.4-mini, the layered local system matches gpt-5.4-mini's macro-F1 (0.905) while running entirely on-device for $0, with zero leakage on a blind, hand-written prompt-injection/jailbreak set. Hardened with PII masking (IBAN, card, ID, OTP codes) before the model ever sees the text, text-free HMAC-salted audit logging, per-IP rate limiting, and a fail-closed design if the model backend is unreachable. Shipped via Docker Compose (llama.cpp + FastAPI + Caddy/HTTPS) on a 4-vCPU VPS.",
@@ -133,15 +122,6 @@ const projects = [
     github: 'https://github.com/serhatcamadan/supplyhub',
     live: 'https://supplyhub-ashen.vercel.app',
     images: [supplyhub1, supplyhub2, supplyhub3, supplyhub4, supplyhub5],
-  },
-  {
-    title: 'Frontend Development Portfolio',
-    description: 'Developed a collection of responsive web applications including a Movie Tracking App and a Weather App, focusing on REST API integration and asynchronous data fetching. Built a dynamic Restaurant Page and a Task Management (Todo) System, implementing DOM manipulation, local storage, and complex UI layouts using Tailwind CSS. Focused on writing semantic HTML and clean, modular JavaScript code following modern web standards and accessibility principles. Managed project versions and deployment workflows using Git/GitHub and Netlify/Vercel for continuous integration.',
-    tag: 'WEB',
-    tech: ['React.js', 'Next.js', 'TypeScript', 'Tailwind CSS'],
-    github: 'https://github.com/serhatcamadan',
-    live: null,
-    images: [githubLogo],
   },
 ]
 
