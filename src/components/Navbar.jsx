@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import cvPdf from '../assets/serhat-camadan-cv.pdf'
+import cvPdf from '../assets/Serhat Camadan - CV.pdf'
 
 const NAV_LINKS = [
   { id: 'about',      label: 'About' },
@@ -129,7 +129,7 @@ export default function Navbar() {
               <div className="flex items-center gap-3">
                 <a
                   href={cvPdf}
-                  download="serhat-camadan-cv.pdf"
+                  download="Serhat-Camadan-CV.pdf"
                   className="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1"
                 >
                   <span className="material-symbols-outlined text-base">download</span>

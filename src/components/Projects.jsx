@@ -21,6 +21,12 @@ import teyit1 from '../assets/teyit/ss-1.webp'
 import teyit2 from '../assets/teyit/ss-2.webp'
 import teyit3 from '../assets/teyit/ss-3.webp'
 import teyit4 from '../assets/teyit/ss-4.webp'
+import analyst1 from '../assets/data-analyst-agent/analyst-1.webp'
+import analyst2 from '../assets/data-analyst-agent/analyst-2.webp'
+import analyst3 from '../assets/data-analyst-agent/analyst-3.webp'
+import analyst4 from '../assets/data-analyst-agent/analyst-4.webp'
+import analyst5 from '../assets/data-analyst-agent/analyst-5.webp'
+import analystDemo from '../assets/data-analyst-agent/demo.mp4'
 
 import signaturkPdf from '../assets/Signaturk/SignaTurk Al-Powered Real-Time Bidirectional Translation Between Turkish Sign Language and Turkish.pdf'
 import aiEngineeringCover from '../assets/ai-engineering-cover.svg'
@@ -57,6 +63,7 @@ const techIcons = {
   'Gradio':           `${SI}/gradio/ffffff`,
   'FastAPI':          `${DEV}/fastapi/fastapi-original.svg`,
   'Docker':           `${DEV}/docker/docker-original.svg`,
+  'DuckDB':           `${SI}/duckdb/FFF000`,
 }
 
 const projects = [
@@ -86,6 +93,17 @@ const projects = [
     github: 'https://github.com/serhatcamadan/teyit',
     live: 'https://kap-teyit.duckdns.org',
     images: [teyit1, teyit2, teyit3, teyit4],
+  },
+  {
+    title: 'Turkish Data Analyst Agent',
+    description: "Ask a question in Turkish about İzmir's open water data and get back a sentence, a chart, a table and the SQL that produced them. The agent loop is written from scratch, without a framework: it lists and describes tables, runs SQL, reads its own errors and retries, within an 8-step limit. The model never writes the final table — code re-runs the submitted SQL and builds the table and chart. Queries must be a single SELECT against a read-only DuckDB with file and network access disabled, under time, row and size limits, and SQL attack cases are tested on every push. The real question was whether an agent beats a single LLM call, so both were measured on the same model (claude-haiku-5-5), 30 questions per set, three runs each. On the first test set the final agent averaged 29.00 correct against 29.67 for the single call; on the harder second set, 27.67 against 25.67 (an optimistic figure, since the agent's one change was made after reviewing its wrong answers). It also cost about 2.8x as much and took about twice as long. My conclusion: for this task, a single model call was enough.",
+    tag: 'AI / LLM Engineering',
+    tech: ['Python', 'FastAPI', 'DuckDB', 'Anthropic', 'Docker'],
+    github: 'https://github.com/serhatcamadan/turkish-data-analyst-agent',
+    live: 'https://data-analyst-agent.duckdns.org',
+    article: 'https://medium.com/@serhatcamadan/bir-yapay-zek%C3%A2-agent%C4%B1-yazd%C4%B1m-sonra-ona-gerek-olmad%C4%B1%C4%9F%C4%B1n%C4%B1-g%C3%B6rd%C3%BCm-1b5457aa7e0c',
+    video: analystDemo,
+    images: [analyst1, analyst2, analyst3, analyst4, analyst5],
   },
   {
     title: 'HERA',
@@ -353,6 +371,12 @@ function ProjectModal({ project, onClose }) {
                   <GitHubIcon />
                 </a>
               )}
+              {project.article && (
+                <a href={project.article} target="_blank" rel="noopener noreferrer"
+                   className="hover:text-primary transition-colors" title="Read the article on Medium">
+                  <span className="material-symbols-outlined text-[20px]">article</span>
+                </a>
+              )}
               {project.pdf && (
                 <a href={project.pdf} target="_blank" rel="noopener noreferrer"
                    className="hover:text-primary transition-colors" title="View PDF">
@@ -390,6 +414,21 @@ function ProjectModal({ project, onClose }) {
             </div>
           )}
 
+          {/* Demo video — local file */}
+          {project.video && (
+            <div>
+              <span className="font-label-caps text-label-caps text-secondary block mb-2">DEMO VIDEO</span>
+              <video
+                src={project.video}
+                className="w-full rounded-lg border border-outline-variant/20"
+                controls
+                muted
+                playsInline
+                preload="metadata"
+              />
+            </div>
+          )}
+
           {/* PDF embed */}
           {project.pdf && (
             <div>
@@ -421,7 +460,7 @@ function ProjectCardContent({ project, onLearnMore }) {
   return (
     <div>
       <div className="flex items-center gap-3 mb-2">
-        <h3 className="font-headline-sm text-headline-sm text-primary shrink-0">
+        <h3 className="font-headline-sm text-headline-sm text-primary min-w-0">
           {project.title}
         </h3>
         <div className="flex-1 h-px bg-outline-variant/40" />
@@ -431,6 +470,13 @@ function ProjectCardContent({ project, onLearnMore }) {
                onClick={(e) => e.stopPropagation()}
                className="hover:text-primary transition-colors">
               <GitHubIcon />
+            </a>
+          )}
+          {project.article && (
+            <a href={project.article} target="_blank" rel="noopener noreferrer"
+               onClick={(e) => e.stopPropagation()}
+               className="hover:text-primary transition-colors" title="Read the article on Medium">
+              <span className="material-symbols-outlined text-[18px]">article</span>
             </a>
           )}
           {project.live && (
